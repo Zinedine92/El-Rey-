@@ -2,8 +2,8 @@ import * as React from "react";
 
 /** Local-only (no account) lists: recently viewed + wishlist. */
 
-const RECENT_KEY = "isaac-recent-v1";
-const WISH_KEY = "isaac-wishlist-v1";
+const RECENT_KEY = "store-recent-v1";
+const WISH_KEY = "store-wishlist-v1";
 const MAX_RECENT = 12;
 
 function read(key: string): string[] {

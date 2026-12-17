@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { supabaseForUser } from "../supabase";
@@ -6,7 +7,7 @@ export default defineTool({
   name: "list_products",
   title: "List products",
   description:
-    "List perfumes in the ISAAC PARADISE DE PARFUM catalog, optionally filtered by search text or gender.",
+    `List perfumes in the ${STORE.name} catalog, optionally filtered by search text or gender.`,
   inputSchema: {
     search: z
       .string()

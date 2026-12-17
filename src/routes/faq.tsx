@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute } from "@tanstack/react-router";
 import { useLang } from "@/lib/store";
 import { tr } from "@/lib/i18n";
@@ -7,20 +8,20 @@ import { Plus, Minus } from "lucide-react";
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: "FAQ — ISAAC PARADISE DE PARFUM" },
+      { title: `FAQ — ${STORE.name}` },
       {
         name: "description",
         content:
-          "Questions fréquentes sur les parfums ISAAC PARADISE DE PARFUM : authenticité, paiement à la livraison, délais de livraison en Algérie.",
+          `Questions fréquentes sur les parfums ${STORE.name} : authenticité, paiement à la livraison, délais de livraison en Algérie.`,
       },
-      { property: "og:title", content: "FAQ — ISAAC PARADISE DE PARFUM" },
+      { property: "og:title", content: `FAQ — ${STORE.name}` },
       {
         property: "og:description",
         content: "Réponses aux questions fréquentes sur nos parfums et notre service de livraison.",
       },
-      { property: "og:url", content: "https://isaacparfum.online/faq" },
+      { property: "og:url", content: `${STORE.url}/faq` },
     ],
-    links: [{ rel: "canonical", href: "https://isaacparfum.online/faq" }],
+    links: [{ rel: "canonical", href: `${STORE.url}/faq` }],
     scripts: [
       {
         type: "application/ld+json",
@@ -79,7 +80,7 @@ function FaqPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-20 md:py-28">
       <p className="text-gold text-[11px] uppercase tracking-[0.3em] mb-3 text-center">
-        ISAAC PARADISE DE PARFUM
+        {STORE.name}
       </p>
       <h1 className="font-serif text-4xl md:text-5xl text-center mb-12">{tr("faq_title", lang)}</h1>
       <div className="divide-y divide-gold/10 border-y border-gold/10">

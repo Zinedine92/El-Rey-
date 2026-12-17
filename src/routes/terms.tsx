@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute } from "@tanstack/react-router";
 import { useLang } from "@/lib/store";
 import { tr } from "@/lib/i18n";
@@ -5,21 +6,21 @@ import { tr } from "@/lib/i18n";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Conditions générales — ISAAC PARADISE DE PARFUM" },
+      { title: `Conditions générales — ${STORE.name}` },
       {
         name: "description",
         content:
-          "Conditions générales de vente d'ISAAC PARADISE DE PARFUM : commande, paiement à la livraison, livraison et retours.",
+          `Conditions générales de vente d'${STORE.name} : commande, paiement à la livraison, livraison et retours.`,
       },
-      { property: "og:title", content: "Conditions générales — ISAAC PARADISE DE PARFUM" },
+      { property: "og:title", content: `Conditions générales — ${STORE.name}` },
       {
         property: "og:description",
         content:
-          "Conditions générales de vente d'ISAAC PARADISE DE PARFUM : commande, paiement à la livraison, livraison et retours.",
+          `Conditions générales de vente d'${STORE.name} : commande, paiement à la livraison, livraison et retours.`,
       },
-      { property: "og:url", content: "https://isaacparfum.online/terms" },
+      { property: "og:url", content: `${STORE.url}/terms` },
     ],
-    links: [{ rel: "canonical", href: "https://isaacparfum.online/terms" }],
+    links: [{ rel: "canonical", href: `${STORE.url}/terms` }],
   }),
   component: TermsPage,
 });

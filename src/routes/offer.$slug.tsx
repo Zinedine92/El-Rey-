@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, Link, useNavigate, notFound } from "@tanstack/react-router";
 import * as React from "react";
 import { z } from "zod";
@@ -61,11 +62,11 @@ export const Route = createFileRoute("/offer/$slug")({
       p?.description_en ||
       "عطر فاخر بسعر استثنائي. الدفع عند الاستلام، توصيل لجميع 58 ولاية.";
     const desc = `🔥 ${baseDesc}`.slice(0, 160);
-    const url = `https://isaacparfum.online/offer/${params.slug}`;
+    const url = `${STORE.url}/offer/${params.slug}`;
     const image = p?.images?.[0];
     const title = p
-      ? `🔥 ${name} — عرض حصري | ISAAC PARADISE DE PARFUM`
-      : `عرض حصري | ISAAC PARADISE DE PARFUM`;
+      ? `🔥 ${name} — عرض حصري | ${STORE.name}`
+      : `عرض حصري | ${STORE.name}`;
 
     return {
       meta: [
@@ -73,14 +74,14 @@ export const Route = createFileRoute("/offer/$slug")({
         { name: "description", content: desc },
         {
           name: "keywords",
-          content: `عطر, ${p?.brand ?? ""}, ${name}, ISAAC PARADISE DE PARFUM, عطور فاخرة, الجزائر, parfum, ${p?.brand ?? ""}`,
+          content: `عطر, ${p?.brand ?? ""}, ${name}, ${STORE.name}, عطور فاخرة, الجزائر, parfum, ${p?.brand ?? ""}`,
         },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:type", content: "product" },
         { property: "og:url", content: url },
         { property: "og:locale", content: "ar_DZ" },
-        { property: "og:site_name", content: "ISAAC PARADISE DE PARFUM" },
+        { property: "og:site_name", content: STORE.name },
         ...(image
           ? [
               { property: "og:image", content: image } as const,
@@ -107,7 +108,7 @@ export const Route = createFileRoute("/offer/$slug")({
       ],
       // Landing pages duplicate the product content; consolidate ranking
       // signals on the canonical product page.
-      links: [{ rel: "canonical", href: `https://isaacparfum.online/products/${params.slug}` }],
+      links: [{ rel: "canonical", href: `${STORE.url}/products/${params.slug}` }],
       scripts: p
         ? [
             {
@@ -119,11 +120,11 @@ export const Route = createFileRoute("/offer/$slug")({
                     name,
                     description: baseDesc,
                     images: p.images ?? [],
-                    brand: p.brand || "ISAAC PARADISE DE PARFUM",
+                    brand: p.brand || STORE.name,
                     price: p.price,
                     stock: p.stock,
                   },
-                  `https://isaacparfum.online/products/${params.slug}`,
+                  `${STORE.url}/products/${params.slug}`,
                 ),
               ),
             },
@@ -406,7 +407,7 @@ function OfferLanding() {
           {/* Info */}
           <div className="order-1 md:order-2 space-y-5">
             <p className="text-gold text-[11px] tracking-[0.4em] uppercase font-bold">
-              ISAAC PARADISE DE PARFUM
+              {STORE.name}
             </p>
             <h1 className="font-serif text-3xl md:text-5xl leading-tight text-white">{name}</h1>
             <p className="text-base md:text-lg text-gold/90 font-light italic leading-relaxed">

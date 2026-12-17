@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ShieldCheck,
@@ -17,7 +18,7 @@ import heroImg from "@/assets/hero.jpg";
 export const Route = createFileRoute("/promo")({
   head: () => ({
     meta: [
-      { title: "Parfums de luxe — Offre exclusive | ISAAC PARADISE DE PARFUM" },
+      { title: `Parfums de luxe — Offre exclusive | ${STORE.name}` },
       {
         name: "description",
         content:
@@ -26,12 +27,12 @@ export const Route = createFileRoute("/promo")({
       { property: "og:title", content: "Parfums de luxe — Offre exclusive" },
       {
         property: "og:description",
-        content: "Parfums signature ISAAC PARADISE DE PARFUM. Paiement à la livraison.",
+        content: `Parfums signature ${STORE.name}. Paiement à la livraison.`,
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://isaacparfum.online/promo" },
+      { property: "og:url", content: `${STORE.url}/promo` },
     ],
-    links: [{ rel: "canonical", href: "https://isaacparfum.online/promo" }],
+    links: [{ rel: "canonical", href: `${STORE.url}/promo` }],
   }),
   component: PromoLanding,
 });
@@ -56,7 +57,7 @@ function PromoLanding() {
           height={1080}
           fetchPriority="high"
           decoding="async"
-          alt="Parfum de luxe ISAAC PARADISE DE PARFUM sur dune"
+          alt={`Parfum de luxe ${STORE.name} sur dune`}
           className="absolute inset-0 w-full h-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-emerald-deep via-emerald-deep/70 to-emerald-deep/20" />

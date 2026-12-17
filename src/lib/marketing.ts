@@ -207,7 +207,7 @@ export type WorkList = {
   productIds: string[];
 };
 
-const WORKLIST_KEY = "isaac.marketing.worklists";
+const WORKLIST_KEY = "store.marketing.worklists";
 
 export function loadWorkLists(): WorkList[] {
   if (typeof window === "undefined") return [];

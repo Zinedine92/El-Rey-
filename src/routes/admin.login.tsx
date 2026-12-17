@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -79,7 +80,7 @@ function AdminLogin() {
         <div className="text-center">
           <h1 className="font-serif text-2xl text-obsidian">Admin Access</h1>
           <p className="text-xs text-obsidian/60 mt-1 uppercase tracking-widest">
-            ISAAC PARADISE DE PARFUM
+            {STORE.name}
           </p>
         </div>
         <div>

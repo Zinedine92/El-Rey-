@@ -1,8 +1,9 @@
+import { STORE } from "@/config/store";
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 
-const BASE_URL = "https://isaacparfum.online";
+const BASE_URL = STORE.url;
 
 interface SitemapEntry {
   path: string;

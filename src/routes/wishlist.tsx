@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useLang } from "@/lib/store";
 import { tr } from "@/lib/i18n";
@@ -8,13 +9,13 @@ import { ProductCard } from "@/components/ProductCard";
 export const Route = createFileRoute("/wishlist")({
   head: () => ({
     meta: [
-      { title: "Mes favoris — ISAAC PARADISE DE PARFUM" },
+      { title: `Mes favoris — ${STORE.name}` },
       {
         name: "description",
         content:
-          "Retrouvez les parfums que vous avez enregistrés en favoris chez ISAAC PARADISE DE PARFUM, livrés dans les 58 wilayas.",
+          `Retrouvez les parfums que vous avez enregistrés en favoris chez ${STORE.name}, livrés dans les 58 wilayas.`,
       },
-      { property: "og:title", content: "Mes favoris — ISAAC PARADISE DE PARFUM" },
+      { property: "og:title", content: `Mes favoris — ${STORE.name}` },
       {
         property: "og:description",
         content:

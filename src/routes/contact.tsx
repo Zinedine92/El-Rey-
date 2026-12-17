@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Phone, MapPin, MessageCircle, Instagram, Facebook } from "lucide-react";
 import { useLang } from "@/lib/store";
@@ -7,17 +8,17 @@ import { BRAND, waLink } from "@/lib/brand";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — ISAAC PARADISE DE PARFUM" },
+      { title: `Contact — ${STORE.name}` },
       {
         name: "description",
         content:
-          "Contactez ISAAC PARADISE DE PARFUM à Alger. WhatsApp, téléphone, email pour toute question sur nos parfums.",
+          `Contactez ${STORE.name} à Alger. WhatsApp, téléphone, email pour toute question sur nos parfums.`,
       },
-      { property: "og:title", content: "Contact — ISAAC PARADISE DE PARFUM" },
+      { property: "og:title", content: `Contact — ${STORE.name}` },
       { property: "og:description", content: "Nous joindre pour toute question sur nos parfums." },
-      { property: "og:url", content: "https://isaacparfum.online/contact" },
+      { property: "og:url", content: `${STORE.url}/contact` },
     ],
-    links: [{ rel: "canonical", href: "https://isaacparfum.online/contact" }],
+    links: [{ rel: "canonical", href: `${STORE.url}/contact` }],
   }),
   component: ContactPage,
 });
@@ -34,7 +35,7 @@ function ContactPage() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-20 md:py-28 text-center">
       <p className="text-gold text-[11px] uppercase tracking-[0.3em] mb-3">
-        ISAAC PARADISE DE PARFUM
+        {STORE.name}
       </p>
       <h1 className="font-serif text-4xl md:text-5xl mb-12">{tr("contact_title", lang)}</h1>
 

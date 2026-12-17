@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, useNavigate, Link, stripSearchParams } from "@tanstack/react-router";
 import { z } from "zod";
 import * as React from "react";
@@ -22,7 +23,7 @@ const searchSchema = z.object({
   page: z.number().int().min(1).optional().default(1),
 });
 
-const BASE_URL = "https://isaacparfum.online";
+const BASE_URL = STORE.url;
 export const PER_PAGE = 12;
 
 /** Canonical/paginated URL for a given gender facet + page (no filter noise). */
@@ -95,11 +96,11 @@ export const Route = createFileRoute("/shop")({
             ? " unisexe"
             : "";
     const pageSuffix = page > 1 ? ` — page ${page}` : "";
-    const title = `Boutique${genderLabel}${pageSuffix} — ISAAC PARADISE DE PARFUM`;
+    const title = `Boutique${genderLabel}${pageSuffix} — ${STORE.name}`;
     const description =
       page > 1
-        ? `Page ${page} de la collection de parfums ISAAC PARADISE DE PARFUM. Livraison 58 wilayas, paiement à la livraison.`
-        : "Découvrez la collection complète de parfums ISAAC PARADISE DE PARFUM : homme, femme, unisexe. Recherche, filtres, livraison 58 wilayas.";
+        ? `Page ${page} de la collection de parfums ${STORE.name}. Livraison 58 wilayas, paiement à la livraison.`
+        : `Découvrez la collection complète de parfums ${STORE.name} : homme, femme, unisexe. Recherche, filtres, livraison 58 wilayas.`;
 
     const canonical = shopUrl("all", isFiltered ? 1 : page);
 
@@ -122,7 +123,7 @@ export const Route = createFileRoute("/shop")({
               { property: "og:image", content: ogImage },
               {
                 property: "og:image:alt",
-                content: `Parfums ISAAC PARADISE DE PARFUM${genderLabel}`,
+                content: `Parfums ${STORE.name}${genderLabel}`,
               },
             ]
           : []),

@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 export type Lang = "ar" | "fr" | "en";
 
 export const LANGS: { code: Lang; label: string; native: string }[] = [
@@ -10,17 +11,17 @@ type Dict = Record<string, { ar: string; fr: string; en: string }>;
 
 export const t: Dict = {
   brand: {
-    ar: "ISAAC PARADISE DE PARFUM",
-    fr: "ISAAC PARADISE DE PARFUM",
-    en: "ISAAC PARADISE DE PARFUM",
+    ar: STORE.name,
+    fr: STORE.name,
+    en: STORE.name,
   },
   tagline: {
     ar: "دار العطور الفاخرة",
     fr: "Maison de Haute Parfumerie",
     en: "House of Haute Parfumerie",
   },
-  hero_title_1: { ar: "ISAAC PARADISE", fr: "ISAAC PARADISE", en: "ISAAC PARADISE" },
-  hero_title_2: { ar: "DE PARFUM", fr: "DE PARFUM", en: "DE PARFUM" },
+  hero_title_1: { ar: STORE.heroTitle1, fr: STORE.heroTitle1, en: STORE.heroTitle1 },
+  hero_title_2: { ar: STORE.heroTitle2, fr: STORE.heroTitle2, en: STORE.heroTitle2 },
   hero_desc: {
     ar: "اكتشف عطوراً استثنائية مصاغة بأناقة وشخصية. توصيل لجميع ولايات الجزائر مع الدفع عند الاستلام.",
     fr: "Découvrez des fragrances exceptionnelles, conçues pour l'élégance et le caractère. Livraison partout en Algérie, paiement à la livraison.",
@@ -118,15 +119,15 @@ export const t: Dict = {
   contact_title: { ar: "تواصل معنا", fr: "Contactez-nous", en: "Contact Us" },
   about_title: { ar: "قصتنا", fr: "Notre histoire", en: "Our Story" },
   about_body: {
-    ar: "وُلدت دار ISAAC PARADISE DE PARFUM من شغف بفن العطور الراقي. كل عطر يُصاغ بعناية باستخدام أجود المواد الخام لمنح كل شخصية بصمتها الفريدة من الأناقة.",
-    fr: "La Maison ISAAC PARADISE DE PARFUM est née d'une passion pour l'art de la haute parfumerie. Chaque fragrance est élaborée avec les meilleures matières premières pour offrir à chaque personnalité une signature d'élégance unique.",
-    en: "Maison ISAAC PARADISE DE PARFUM was born from a passion for the art of haute parfumerie. Every fragrance is crafted with the finest raw materials to give every personality a unique signature of elegance.",
+    ar: `وُلدت دار ${STORE.name} من شغف بفن العطور الراقي. كل عطر يُصاغ بعناية باستخدام أجود المواد الخام لمنح كل شخصية بصمتها الفريدة من الأناقة.`,
+    fr: `La Maison ${STORE.name} est née d'une passion pour l'art de la haute parfumerie. Chaque fragrance est élaborée avec les meilleures matières premières pour offrir à chaque personnalité une signature d'élégance unique.`,
+    en: `Maison ${STORE.name} was born from a passion for the art of haute parfumerie. Every fragrance is crafted with the finest raw materials to give every personality a unique signature of elegance.`,
   },
 
   why_title: {
-    ar: "لماذا ISAAC PARADISE DE PARFUM؟",
-    fr: "Pourquoi ISAAC PARADISE DE PARFUM ?",
-    en: "Why ISAAC PARADISE DE PARFUM?",
+    ar: `لماذا ${STORE.name}؟`,
+    fr: `Pourquoi ${STORE.name} ?`,
+    en: `Why ${STORE.name}?`,
   },
   why_sub: {
     ar: "تجربة عطرية تليق بك",

@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useLang, useCart, formatDZD } from "@/lib/store";
@@ -27,29 +28,29 @@ import { optimizedImage, optimizedSrcSet } from "@/lib/image";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ISAAC PARADISE DE PARFUM — Parfums de luxe en Algérie" },
+      { title: `${STORE.name} — Parfums de luxe en Algérie` },
       {
         name: "description",
         content:
-          "ISAAC PARADISE DE PARFUM : parfums homme et femme de luxe en Algérie (Creed, YSL, Prada, Givenchy…). Achat en ligne, livraison 58 wilayas, paiement à la livraison.",
+          `${STORE.name} : parfums homme et femme de luxe en Algérie (Creed, YSL, Prada, Givenchy…). Achat en ligne, livraison 58 wilayas, paiement à la livraison.`,
       },
       {
         name: "keywords",
         content:
-          "parfum Algérie, parfum homme luxe, parfum femme luxe, acheter parfum en ligne Algérie, عطور الجزائر, عطور رجالية, عطور نسائية, ISAAC PARADISE DE PARFUM",
+          `parfum Algérie, parfum homme luxe, parfum femme luxe, acheter parfum en ligne Algérie, عطور الجزائر, عطور رجالية, عطور نسائية, ${STORE.name}`,
       },
-      { property: "og:title", content: "ISAAC PARADISE DE PARFUM — Parfums de luxe en Algérie" },
+      { property: "og:title", content: `${STORE.name} — Parfums de luxe en Algérie` },
       {
         property: "og:description",
         content:
-          "ISAAC PARADISE DE PARFUM : parfums homme et femme de luxe en Algérie (Creed, YSL, Prada, Givenchy…). Achat en ligne, livraison 58 wilayas, paiement à la livraison.",
+          `${STORE.name} : parfums homme et femme de luxe en Algérie (Creed, YSL, Prada, Givenchy…). Achat en ligne, livraison 58 wilayas, paiement à la livraison.`,
       },
-      { property: "og:url", content: "https://isaacparfum.online/" },
+      { property: "og:url", content: `${STORE.url}/` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "ISAAC PARADISE DE PARFUM — Parfums de luxe en Algérie",
+        content: `${STORE.name} — Parfums de luxe en Algérie`,
       },
       {
         name: "twitter:description",
@@ -57,7 +58,7 @@ export const Route = createFileRoute("/")({
           "Maison de haute parfumerie en Algérie. Livraison 58 wilayas, paiement à la livraison.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://isaacparfum.online/" }],
+    links: [{ rel: "canonical", href: `${STORE.url}/` }],
     scripts: [
       {
         type: "application/ld+json",
@@ -132,7 +133,7 @@ function Hero() {
     <header className="relative min-h-[62vh] md:min-h-[88vh] overflow-hidden bg-obsidian flex items-center py-10 md:py-0">
       <img
         src={heroImg}
-        alt="ISAAC PARADISE DE PARFUM — flacon de parfum de luxe"
+        alt={`${STORE.name} — flacon de parfum de luxe`}
         width={1920}
         height={1080}
         fetchPriority="high"
@@ -154,7 +155,7 @@ function Hero() {
             <span className="text-gradient-gold">{tr("hero_headline", lang)}</span>
             <span className="sr-only">
               {" "}
-              — ISAAC PARADISE DE PARFUM, Maison de Haute Parfumerie en Algérie
+              — {STORE.name}, Maison de Haute Parfumerie en Algérie
             </span>
           </h1>
 

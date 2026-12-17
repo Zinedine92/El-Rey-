@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { optimizedImage } from "@/lib/image";
 import { toast } from "sonner";
@@ -79,20 +80,20 @@ export const Route = createFileRoute("/products/$slug")({
             .replace(/\s+\S*$/, "")
             .trimEnd()}…`;
 
-    const url = `https://isaacparfum.online/products/${params.slug}`;
+    const url = `${STORE.url}/products/${params.slug}`;
     // Social crawlers and Google require absolute image URLs.
     const toAbsolute = (src: string) =>
       src.startsWith("http")
         ? src
-        : `https://isaacparfum.online${src.startsWith("/") ? "" : "/"}${src}`;
+        : `${STORE.url}${src.startsWith("/") ? "" : "/"}${src}`;
     const images = (p?.images ?? []).filter(Boolean).map(toAbsolute);
     const first = images[0];
     // Share preview image: storage photos go through the share-sized endpoint
     // (1200px WebP); other images are pointed at the primary domain directly.
     const image = first
       ? first.includes("/storage/v1/object/public/")
-        ? `https://isaacparfum.online/og-image/${params.slug}`
-        : first.replace(/^https:\/\/(www\.)?isaacparfum\.com\//, "https://isaacparfum.online/")
+        ? `${STORE.url}/og-image/${params.slug}`
+        : first
       : undefined;
     const variantList = (loaderData?.variants ?? []) as { price: number; stock?: number | null }[];
     const priceNum = variantList.length
@@ -105,18 +106,18 @@ export const Route = createFileRoute("/products/$slug")({
       meta: [
         {
           title: p
-            ? `${name} — ISAAC PARADISE DE PARFUM`
-            : "Produit introuvable — ISAAC PARADISE DE PARFUM",
+            ? `${name} — ${STORE.name}`
+            : `Produit introuvable — ${STORE.name}`,
         },
         { name: "description", content: desc },
         // Unknown slug (loader threw notFound) must never be indexed.
         ...(p ? [] : [{ name: "robots", content: "noindex" } as const]),
-        { property: "og:title", content: `${name} — ISAAC PARADISE DE PARFUM` },
+        { property: "og:title", content: `${name} — ${STORE.name}` },
         { property: "og:description", content: desc },
         { property: "og:type", content: "product" },
         { property: "og:url", content: url },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: `${name} — ISAAC PARADISE DE PARFUM` },
+        { name: "twitter:title", content: `${name} — ${STORE.name}` },
         { name: "twitter:description", content: desc },
         ...(p && Number.isFinite(priceNum)
           ? [
@@ -180,13 +181,13 @@ export const Route = createFileRoute("/products/$slug")({
                     "@type": "ListItem",
                     position: 1,
                     name: "Accueil",
-                    item: "https://isaacparfum.online/",
+                    item: `${STORE.url}/`,
                   },
                   {
                     "@type": "ListItem",
                     position: 2,
                     name: "Boutique",
-                    item: "https://isaacparfum.online/shop",
+                    item: `${STORE.url}/shop`,
                   },
                   { "@type": "ListItem", position: 3, name, item: url },
                 ],

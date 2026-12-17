@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
@@ -8,7 +9,7 @@ import { createClient } from "@supabase/supabase-js";
  * one item per variant (item_group_id = product id) so sizes stay purchasable.
  */
 
-const BASE_URL = "https://isaacparfum.online";
+const BASE_URL = STORE.url;
 const CURRENCY = "DZD";
 
 function esc(s: string) {
@@ -129,11 +130,11 @@ export const Route = createFileRoute("/catalog.xml")({
                 p.description_en,
                 clean(
                   p.description_ar,
-                  `${title} — parfum disponible chez ISAAC PARADISE DE PARFUM.`,
+                  `${title} — parfum disponible chez ${STORE.name}.`,
                 ),
               ),
             ).slice(0, 4900);
-            const brand = clean(p.brand, "ISAAC PARADISE DE PARFUM");
+            const brand = clean(p.brand, STORE.name);
             const productType = clean(p.category, "Parfums");
             const gender = GENDER[p.gender] ?? "unisex";
 
@@ -206,9 +207,9 @@ export const Route = createFileRoute("/catalog.xml")({
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>
-    <title>ISAAC PARADISE DE PARFUM — Catalogue</title>
+    <title>${STORE.name} — Catalogue</title>
     <link>${BASE_URL}</link>
-    <description>Catalogue produits ISAAC PARADISE DE PARFUM (Algérie).</description>
+    <description>Catalogue produits ${STORE.name} (Algérie).</description>
 ${items.join("\n")}
   </channel>
 </rss>`;

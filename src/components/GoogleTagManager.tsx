@@ -1,15 +1,16 @@
+import { STORE } from "@/config/store";
 import * as React from "react";
 import { ensureGtag, ensureFbqStub, trackingAllowed } from "@/lib/tracking-runtime";
 
 /**
- * Google Tag Manager (GTM) — container GTM-XXXXXXX.
+ * Google Tag Manager (GTM) — container id from src/config/store.ts.
  *
  * Loaded once on every page (component is mounted globally in __root).
  * Injects the GTM container script. Page-view tracking on SPA route
  * changes is handled by the gtag-based GooglePixel component; GTM only
  * needs the container script loaded once.
  */
-const GTM_CONTAINER_ID = "GTM-XXXXXXX";
+const GTM_CONTAINER_ID = STORE.gtmId;
 
 declare global {
   interface Window {
@@ -18,7 +19,7 @@ declare global {
 }
 
 function loadGtm(id: string) {
-  if (!trackingAllowed()) return;
+  if (!id || !trackingAllowed()) return;
   ensureGtag();
   ensureFbqStub();
   if (document.getElementById("gtm-container")) return;

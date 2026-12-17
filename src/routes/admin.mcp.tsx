@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import * as React from "react";
 import { toast } from "sonner";
@@ -52,7 +53,7 @@ const TOOLS: Tool[] = [
           name_ar: "رويال عود",
           name_fr: "Royal Oud",
           name_en: "Royal Oud",
-          brand: "ISAAC PARADISE DE PARFUM",
+          brand: STORE.name,
           gender: "men",
           price: 6900,
           compare_at_price: 8900,
@@ -188,7 +189,7 @@ const TOOLS: Tool[] = [
   },
 ];
 
-const MCP_URL = "https://isaacparfum.com/mcp";
+const MCP_URL = `${STORE.url}/mcp`;
 
 function copy(text: string) {
   navigator.clipboard.writeText(text).then(

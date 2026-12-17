@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 import { useLang } from "@/lib/store";
@@ -6,7 +7,7 @@ import { tr } from "@/lib/i18n";
 export const Route = createFileRoute("/order/$number")({
   head: () => ({
     meta: [
-      { title: "Confirmation de commande — ISAAC PARADISE DE PARFUM" },
+      { title: `Confirmation de commande — ${STORE.name}` },
       { name: "robots", content: "noindex" },
     ],
   }),

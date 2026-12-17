@@ -1,9 +1,10 @@
+import { STORE } from "@/config/store";
 // Shared Product / Merchant listing structured data.
 // Only real store policies are described here — no invented ratings,
 // no invented prices, no placeholder properties.
 import { WILAYAS } from "./wilayas";
 
-export const SITE_URL = "https://isaacparfum.online";
+export const SITE_URL = STORE.url;
 
 // Real shipping cost range across the 58 wilayas (stopdesk min → home max).
 const RATES = WILAYAS.flatMap((w) => [w.home, w.desk]);
@@ -153,7 +154,7 @@ const OFFER_BASE = (url: string) => ({
   itemCondition: "https://schema.org/NewCondition",
   priceCurrency: "DZD",
   url,
-  seller: { "@type": "Organization", name: "ISAAC PARADISE DE PARFUM" },
+  seller: { "@type": "Organization", name: STORE.name },
   shippingDetails: SHIPPING_DETAILS,
   hasMerchantReturnPolicy: RETURN_POLICY,
 });
@@ -178,7 +179,7 @@ function buildOffers(p: ProductSchemaInput, url: string) {
         : "https://schema.org/OutOfStock",
       url,
       itemCondition: "https://schema.org/NewCondition",
-      seller: { "@type": "Organization", name: "ISAAC PARADISE DE PARFUM" },
+      seller: { "@type": "Organization", name: STORE.name },
       shippingDetails: SHIPPING_DETAILS,
       hasMerchantReturnPolicy: RETURN_POLICY,
       offers: variants.map((v) => ({

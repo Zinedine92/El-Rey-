@@ -3,7 +3,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { GA_MEASUREMENT_ID, ensureGtag, trackPageView, trackingAllowed } from "@/lib/tracking-runtime";
 
 /**
- * Google Analytics 4 (gtag.js) — measurement ID G-XXXXXXXXXX.
+ * Google Analytics 4 (gtag.js) — measurement ID from src/config/store.ts.
  *
  * Loaded once on every page (component is mounted globally in __root).
  * Sends a page_view event on client-side route changes so SPA navigation
@@ -28,7 +28,7 @@ export function GooglePixel() {
   const path = useRouterState({ select: (s) => s.location.href });
 
   React.useEffect(() => {
-    loadGtag(GA_MEASUREMENT_ID);
+    if (GA_MEASUREMENT_ID) loadGtag(GA_MEASUREMENT_ID);
   }, []);
 
   React.useEffect(() => {

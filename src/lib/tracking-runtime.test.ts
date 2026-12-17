@@ -1,7 +1,7 @@
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import {
-  ensureGtag, ensureFbqStub, trackPageView, createEventOnceGuard,
+  GA_MEASUREMENT_ID, ensureGtag, ensureFbqStub, trackPageView, createEventOnceGuard,
 } from "./tracking-runtime";
 import { track } from "./analytics";
 import { SHIPPING_DETAILS } from "./product-schema";
@@ -32,7 +32,7 @@ test("configure once, disable automatic page views, emit one view per navigation
   trackPageView("/offer/test");
   const config = commands().filter((c) => c[0] === "config");
   assert.equal(config.length, 1);
-  assert.equal(config[0]?.[1], "G-XXXXXXXXXX");
+  assert.equal(config[0]?.[1], GA_MEASUREMENT_ID);
   assert.deepEqual(config[0]?.[2], { send_page_view: false });
   assert.deepEqual(commands().filter((c) => c[1] === "page_view").map((c) => c[2]), [
     { page_path: "/offer/test" }, { page_path: "/shop" }, { page_path: "/offer/test" },
@@ -45,12 +45,12 @@ test("landing commerce event follows config and waits for Meta init", () => {
   assert.equal(calls[1]?.[0], "config");
   assert.equal(calls[2]?.[1], "view_item");
   assert.equal(window.fbq?.queue?.length, 0);
-  assert.equal(window.__isaacMetaPixel?.pendingEvents?.length, 1);
+  assert.equal(window.__storeMetaPixel?.pendingEvents?.length, 1);
   window.fbq?.("init", "settings-pixel");
   const queue = window.fbq?.queue as unknown[][];
   assert.equal(queue[0]?.[0], "init");
   assert.equal(queue[1]?.[1], "ViewContent");
-  assert.equal(window.__isaacMetaPixel?.pendingEvents?.length, 0);
+  assert.equal(window.__storeMetaPixel?.pendingEvents?.length, 0);
 });
 
 test("Meta and purchase duplicate protection retains the transaction event ID", () => {

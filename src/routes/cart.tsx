@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, X } from "lucide-react";
 import { useLang, useCart, formatDZD, cartKey } from "@/lib/store";
@@ -6,11 +7,11 @@ import { tr } from "@/lib/i18n";
 export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
-      { title: "Panier — ISAAC PARADISE DE PARFUM" },
+      { title: `Panier — ${STORE.name}` },
       {
         name: "description",
         content:
-          "Consultez votre panier ISAAC PARADISE DE PARFUM, modifiez les quantités et finalisez votre commande avec paiement à la livraison partout en Algérie.",
+          `Consultez votre panier ${STORE.name}, modifiez les quantités et finalisez votre commande avec paiement à la livraison partout en Algérie.`,
       },
       { name: "robots", content: "noindex" },
     ],

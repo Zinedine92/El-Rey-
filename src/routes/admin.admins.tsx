@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -10,7 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/admin/admins")({
   head: () => ({
-    meta: [{ title: "Admins — ISAAC PARADISE DE PARFUM" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: `Admins — ${STORE.name}` }, { name: "robots", content: "noindex" }],
   }),
   beforeLoad: async () => {
     // Hydrate the Supabase session first so the bearer token is attached

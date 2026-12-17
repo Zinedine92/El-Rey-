@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect } from "react";
 import {
@@ -30,7 +31,7 @@ function NotFoundComponent() {
     <div className="lux-dark flex min-h-[70vh] items-center justify-center px-6 py-20 text-ivory">
       <div className="max-w-md text-center">
         <p className="text-gold text-[11px] uppercase tracking-[0.4em] mb-4">
-          ISAAC PARADISE DE PARFUM
+          {STORE.name}
         </p>
         <h1 className="text-6xl md:text-7xl font-serif text-gold">404</h1>
         <p className="mt-4 font-serif text-2xl">Page introuvable · الصفحة غير موجودة</p>
@@ -82,8 +83,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     if (typeof window === "undefined" || preload) return;
     const admin = isAdminPath(location.pathname);
     // A fresh document prevents already-loaded third-party SDKs observing admin navigation.
-    window.__isaacTrackingDocumentAdmin ??= isAdminPath(window.location.pathname);
-    if (window.__isaacTrackingDocumentAdmin !== admin) {
+    window.__storeTrackingDocumentAdmin ??= isAdminPath(window.location.pathname);
+    if (window.__storeTrackingDocumentAdmin !== admin) {
       throw redirect({ href: location.href, reloadDocument: true });
     }
   },
@@ -91,19 +92,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ISAAC PARADISE DE PARFUM — Parfums de luxe en Algérie" },
+      { title: `${STORE.name} — Parfums de luxe en Algérie` },
       {
         name: "description",
         content:
-          "ISAAC PARADISE DE PARFUM : maison de haute parfumerie en Algérie. Livraison 58 wilayas, paiement à la livraison.",
+          `${STORE.name} : maison de haute parfumerie en Algérie. Livraison 58 wilayas, paiement à la livraison.`,
       },
-      { name: "author", content: "ISAAC PARADISE DE PARFUM" },
-      { property: "og:site_name", content: "ISAAC PARADISE DE PARFUM" },
+      { name: "author", content: STORE.name },
+      { property: "og:site_name", content: STORE.name },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "ar_DZ" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0A0A0A" },
-      { name: "google-site-verification", content: "skcpJTPQhtpKOUYv9AISwFljx4ETTryV7Z9D05ESlts" },
+      ...(STORE.googleSiteVerification
+        ? [{ name: "google-site-verification", content: STORE.googleSiteVerification }]
+        : []),
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -124,35 +127,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@graph": [
             {
               "@type": "Organization",
-              name: "ISAAC PARADISE DE PARFUM",
-              url: "https://isaacparfum.online",
-              logo: "https://isaacparfum.online/__l5e/assets-v1/a71c625e-1067-4fd9-a150-af12df85a18f/isaak-logo.png",
+              name: STORE.name,
+              url: STORE.url,
+              logo: `${STORE.url}/favicon.png`,
               description: "Maison de haute parfumerie en Algérie.",
             },
             {
               "@type": "WebSite",
-              name: "ISAAC PARADISE DE PARFUM",
-              url: "https://isaacparfum.online",
+              name: STORE.name,
+              url: STORE.url,
             },
             {
               "@type": "LocalBusiness",
-              name: "ISAAC PARADISE DE PARFUM",
+              name: STORE.name,
               image:
-                "https://isaacparfum.online/__l5e/assets-v1/a71c625e-1067-4fd9-a150-af12df85a18f/isaak-logo.png",
-              url: "https://isaacparfum.online",
-              email: "contact@isaacparadiseparfum.dz",
+                `${STORE.url}/favicon.png`,
+              url: STORE.url,
+              email: STORE.email,
               priceRange: "$$",
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Alger",
-                addressLocality: "Alger",
+                streetAddress: STORE.city,
+                addressLocality: STORE.city,
                 addressCountry: "DZ",
               },
               areaServed: "DZ",
               sameAs: [
-                "https://instagram.com/isaacparadiseparfum",
-                "https://facebook.com/isaacparadiseparfum",
-                "https://www.tiktok.com/@isaachm191",
+                STORE.instagram,
+                STORE.facebook,
+                STORE.tiktok,
               ],
             },
           ],
@@ -183,7 +186,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => {
-    window.__isaacTrackingDocumentAdmin ??= isAdminPath(window.location.pathname);
+    window.__storeTrackingDocumentAdmin ??= isAdminPath(window.location.pathname);
   }, []);
   return (
     <QueryClientProvider client={queryClient}>

@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, Outlet, Link, useNavigate, useLocation } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useAdmin } from "@/lib/use-admin";
@@ -18,7 +19,7 @@ import {
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin — ISAAC PARADISE DE PARFUM" },
+      { title: `Admin — ${STORE.name}` },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -72,7 +73,7 @@ function AdminLayout() {
       <header className="border-b border-obsidian/10 bg-white">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link to="/admin" className="font-serif text-lg text-obsidian">
-            Admin · <span className="text-gold">ISAAC PARADISE DE PARFUM</span>
+            Admin · <span className="text-gold">{STORE.name}</span>
           </Link>
           <nav className="flex items-center gap-1">
             <Link

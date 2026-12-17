@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import {
@@ -15,17 +16,17 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/connect")({
   head: () => ({
     meta: [
-      { title: "Connecter un assistant IA — ISAAC PARADISE DE PARFUM" },
+      { title: `Connecter un assistant IA — ${STORE.name}` },
       {
         name: "description",
         content:
-          "Connectez ChatGPT, Claude ou un autre assistant IA au catalogue ISAAC PARADISE DE PARFUM : copiez l'URL du serveur MCP et suivez les étapes.",
+          `Connectez ChatGPT, Claude ou un autre assistant IA au catalogue ${STORE.name} : copiez l'URL du serveur MCP et suivez les étapes.`,
       },
-      { property: "og:title", content: "Connecter un assistant IA — ISAAC PARADISE DE PARFUM" },
+      { property: "og:title", content: `Connecter un assistant IA — ${STORE.name}` },
       {
         property: "og:description",
         content:
-          "Connectez ChatGPT, Claude ou un autre assistant IA au catalogue ISAAC PARADISE DE PARFUM en quelques clics.",
+          `Connectez ChatGPT, Claude ou un autre assistant IA au catalogue ${STORE.name} en quelques clics.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -35,15 +36,15 @@ export const Route = createFileRoute("/connect")({
   component: ConnectPage,
 });
 
-const APP_NAME = "ISAAC PARADISE DE PARFUM";
-const APP_SLUG = "isaac-paradise-parfum";
+const APP_NAME = STORE.name;
+const APP_SLUG = STORE.slug;
 
 /**
  * SSR-safe: `window` does not exist during server rendering, which previously
  * made this route fall back to client-only rendering. Use the public domain as
  * the server-side origin and refine it in the browser.
  */
-const PUBLIC_ORIGIN = "https://isaacparfum.com";
+const PUBLIC_ORIGIN = STORE.url;
 
 function useMcpUrl() {
   // Render the public URL on the server AND on the first client render so

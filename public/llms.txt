@@ -1,4 +1,4 @@
-# ISAAC PARADISE DE PARFUM
+# MY PARFUM STORE
 
 > Maison de haute parfumerie en Algérie. Parfums signature longue tenue, livraison dans les 58 wilayas avec paiement à la livraison.
 
@@ -6,7 +6,7 @@
 
 - [Accueil](/): Vitrine de la collection signature et présentation de la maison.
 - [Boutique](/shop): Catalogue complet des parfums (homme, femme, unisexe).
-- [À propos](/about): Histoire et savoir-faire ISAAC PARADISE DE PARFUM.
+- [À propos](/about): Histoire et savoir-faire MY PARFUM STORE.
 - [FAQ](/faq): Questions fréquentes sur les parfums, le paiement et la livraison.
 - [Contact](/contact): Téléphone, WhatsApp et email.
 - [Politique de confidentialité](/privacy)

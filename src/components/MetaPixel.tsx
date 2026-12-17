@@ -14,7 +14,7 @@ import { ensureFbqStub, flushMetaEvents, sendMetaEvent, trackingAllowed } from "
 function loadPixel(id: string) {
   if (!trackingAllowed()) return;
   ensureFbqStub();
-  const state = window.__isaacMetaPixel!;
+  const state = window.__storeMetaPixel!;
 
   // Another loader (e.g. a Meta Pixel tag inside the GTM container) may have
   // already injected fbevents.js. Loading/initialising it a second time creates
@@ -85,7 +85,7 @@ export function MetaPixel() {
 
   React.useEffect(() => {
     if (!pixelId || !trackingAllowed()) return;
-    const state = (window.__isaacMetaPixel ??= {
+    const state = (window.__storeMetaPixel ??= {
       initializedIds: new Set<string>(),
       lastPageViewPath: null,
     });

@@ -1,9 +1,10 @@
+import { STORE } from "@/config/store";
 import { useLang } from "@/lib/store";
 import { tr } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
 import { Instagram, Facebook, Mail, Phone, MapPin, MessageCircle, Music2 } from "lucide-react";
 import { BRAND, waLink } from "@/lib/brand";
-import logoUrl from "@/assets/isaak-logo.webp";
+import logoUrl from "@/assets/logo.webp";
 
 export function Footer() {
   const { lang } = useLang();
@@ -15,7 +16,7 @@ export function Footer() {
         <div className="md:col-span-2">
           <img
             src={logoUrl}
-            alt="ISAAC PARADISE DE PARFUM"
+            alt={STORE.name}
             className="h-16 md:h-20 w-auto mb-3"
             width={980}
             height={912}

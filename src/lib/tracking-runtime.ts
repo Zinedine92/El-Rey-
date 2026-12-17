@@ -1,5 +1,6 @@
+import { STORE } from "@/config/store";
 /** Shared browser bootstrap: configure before commerce effects can emit events. */
-export const GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
+export const GA_MEASUREMENT_ID = STORE.gaId;
 
 type Fbq = ((...args: unknown[]) => void) & {
   queue?: unknown[];
@@ -15,10 +16,10 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     fbq?: Fbq;
     _fbq?: unknown;
-    __isaacGaConfigured?: boolean;
-    __isaacLastGaPage?: string;
-    __isaacTrackingDocumentAdmin?: boolean;
-    __isaacMetaPixel?: {
+    __storeGaConfigured?: boolean;
+    __storeLastGaPage?: string;
+    __storeTrackingDocumentAdmin?: boolean;
+    __storeMetaPixel?: {
       initializedIds: Set<string>;
       lastPageViewPath: string | null;
       lastEvents?: Map<string, number>;
@@ -33,7 +34,7 @@ export function isAdminPath(path: string) {
 
 export function trackingAllowed() {
   if (typeof window === "undefined") return false;
-  window.__isaacTrackingDocumentAdmin ??= isAdminPath(window.location.pathname);
+  window.__storeTrackingDocumentAdmin ??= isAdminPath(window.location.pathname);
   return !isAdminPath(window.location.pathname);
 }
 
@@ -54,8 +55,8 @@ export function ensureGtag() {
   window.gtag ??= function () {
     window.dataLayer!.push(arguments);
   };
-  if (!window.__isaacGaConfigured) {
-    window.__isaacGaConfigured = true;
+  if (!window.__storeGaConfigured) {
+    window.__storeGaConfigured = true;
     window.gtag("js", new Date());
     window.gtag("config", GA_MEASUREMENT_ID, { send_page_view: false });
   }
@@ -65,15 +66,15 @@ export function ensureGtag() {
 export function trackPageView(path: string) {
   const gtag = ensureGtag();
   if (!gtag || isAdminPath(path.split("?")[0] ?? path)) return;
-  if (window.__isaacLastGaPage === path) return;
-  window.__isaacLastGaPage = path;
+  if (window.__storeLastGaPage === path) return;
+  window.__storeLastGaPage = path;
   gtag("event", "page_view", { page_path: path });
 }
 
 /** Keep commerce events outside the SDK queue until an init precedes them. */
 export function ensureFbqStub() {
   if (!trackingAllowed()) return;
-  const state = (window.__isaacMetaPixel ??= {
+  const state = (window.__storeMetaPixel ??= {
     initializedIds: new Set<string>(),
     lastPageViewPath: null,
   });
@@ -118,7 +119,7 @@ export function ensureFbqStub() {
 
 export function flushMetaEvents() {
   if (!trackingAllowed()) return;
-  const state = window.__isaacMetaPixel;
+  const state = window.__storeMetaPixel;
   if (!state?.initializedIds.size || !window.fbq) return;
   const pending = state.pendingEvents?.splice(0) ?? [];
   for (const args of pending) window.fbq(...args);

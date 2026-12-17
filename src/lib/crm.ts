@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 // CRM helpers — pure logic, no data access. Admin-only surfaces consume these.
 import { BRAND } from "@/lib/brand";
 
@@ -272,5 +273,5 @@ export const STORE_WHATSAPP = BRAND.whatsappNumber;
 
 export function defaultWaMessage(name: string | null): string {
   const who = name && name.trim() ? name.trim() : "";
-  return `مرحبا ${who}، معك ISAAC PARADISE DE PARFUM. كيف يمكننا مساعدتك؟`.replace("  ", " ");
+  return `مرحبا ${who}، معك ${STORE.name}. كيف يمكننا مساعدتك؟`.replace("  ", " ");
 }

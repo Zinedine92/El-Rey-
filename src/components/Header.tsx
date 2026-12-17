@@ -1,5 +1,6 @@
+import { STORE } from "@/config/store";
 import { Link } from "@tanstack/react-router";
-import logoUrl from "@/assets/isaak-logo.webp";
+import logoUrl from "@/assets/logo.webp";
 import { ShoppingBag, Heart } from "lucide-react";
 import { useLang, useCart } from "@/lib/store";
 import { useWishlist } from "@/lib/local-lists";
@@ -29,19 +30,19 @@ export function Header() {
 
         <Link
           to="/"
-          aria-label="ISAAC PARADISE DE PARFUM"
+          aria-label={STORE.name}
           className="flex flex-col items-center gap-1 text-ivory"
         >
           <img
             src={logoUrl}
-            alt="ISAAC PARADISE DE PARFUM"
+            alt={STORE.name}
             className="h-9 sm:h-11 md:h-14 w-auto"
             width={980}
             height={912}
             fetchPriority="high"
           />
           <span className="block font-serif tracking-[0.22em] text-[8px] sm:text-[10px] md:text-[11px] text-gold whitespace-nowrap">
-            ISAAC PARADISE DE PARFUM
+            {STORE.name}
           </span>
         </Link>
 

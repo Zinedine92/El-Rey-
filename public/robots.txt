@@ -7,4 +7,4 @@ Disallow: /mcp/
 Disallow: /.well-known/
 Disallow: /lovable/
 
-Sitemap: https://isaacparfum.online/sitemap.xml
+Sitemap: https://example.com/sitemap.xml

@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import * as React from "react";
 import { z } from "zod";
@@ -13,7 +14,7 @@ import { waLink } from "@/lib/brand";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Commande — ISAAC PARADISE DE PARFUM" },
+      { title: `Commande — ${STORE.name}` },
       {
         name: "description",
         content: "Finalisez votre commande avec paiement à la livraison partout en Algérie.",

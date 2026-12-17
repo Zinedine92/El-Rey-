@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -101,7 +102,7 @@ function Consent() {
         <div className="text-center">
           <h1 className="font-serif text-2xl text-obsidian">Connect an app</h1>
           <p className="text-xs text-obsidian/60 mt-1 uppercase tracking-widest">
-            ISAAC PARADISE DE PARFUM
+            {STORE.name}
           </p>
         </div>
         {error && (
@@ -156,7 +157,7 @@ function Consent() {
   return shell(
     <div className="space-y-5">
       <p className="text-sm text-obsidian/70">
-        Allow <strong>{details?.client?.name ?? "this app"}</strong> to use ISAAC PARADISE DE PARFUM
+        Allow <strong>{details?.client?.name ?? "this app"}</strong> to use {STORE.name}
         as you?
       </p>
       <div className="flex gap-3">

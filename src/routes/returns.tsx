@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute } from "@tanstack/react-router";
 import { ShieldCheck, MessageCircle, PackageCheck } from "lucide-react";
 import { useLang } from "@/lib/store";
@@ -7,17 +8,17 @@ import { BRAND, waLink } from "@/lib/brand";
 export const Route = createFileRoute("/returns")({
   head: () => ({
     meta: [
-      { title: "Politique de retour — ISAAC PARADISE DE PARFUM" },
+      { title: `Politique de retour — ${STORE.name}` },
       {
         name: "description",
         content:
-          "Politique de retour et d'échange ISAAC PARADISE DE PARFUM. Inspection avant paiement, échange gratuit en cas de défaut.",
+          `Politique de retour et d'échange ${STORE.name}. Inspection avant paiement, échange gratuit en cas de défaut.`,
       },
-      { property: "og:title", content: "Politique de retour — ISAAC PARADISE DE PARFUM" },
+      { property: "og:title", content: `Politique de retour — ${STORE.name}` },
       { property: "og:description", content: "Retours et échanges en toute confiance." },
-      { property: "og:url", content: "https://isaacparfum.online/returns" },
+      { property: "og:url", content: `${STORE.url}/returns` },
     ],
-    links: [{ rel: "canonical", href: "https://isaacparfum.online/returns" }],
+    links: [{ rel: "canonical", href: `${STORE.url}/returns` }],
   }),
   component: ReturnsPage,
 });
@@ -27,7 +28,7 @@ function ReturnsPage() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-20 md:py-28">
       <p className="text-gold text-[11px] uppercase tracking-[0.3em] mb-3 text-center">
-        ISAAC PARADISE DE PARFUM
+        {STORE.name}
       </p>
       <h1 className="font-serif text-4xl md:text-5xl text-center mb-6">
         {tr("returns_title", lang)}

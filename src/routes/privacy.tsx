@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute } from "@tanstack/react-router";
 import { useLang } from "@/lib/store";
 import { tr } from "@/lib/i18n";
@@ -6,21 +7,21 @@ import { BRAND } from "@/lib/brand";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Politique de confidentialité — ISAAC PARADISE DE PARFUM" },
+      { title: `Politique de confidentialité — ${STORE.name}` },
       {
         name: "description",
         content:
-          "Politique de confidentialité d'ISAAC PARADISE DE PARFUM : collecte, utilisation et protection de vos données personnelles.",
+          `Politique de confidentialité d'${STORE.name} : collecte, utilisation et protection de vos données personnelles.`,
       },
-      { property: "og:title", content: "Politique de confidentialité — ISAAC PARADISE DE PARFUM" },
+      { property: "og:title", content: `Politique de confidentialité — ${STORE.name}` },
       {
         property: "og:description",
         content:
-          "Comment ISAAC PARADISE DE PARFUM collecte, utilise et protège vos données personnelles lors de vos commandes.",
+          `Comment ${STORE.name} collecte, utilise et protège vos données personnelles lors de vos commandes.`,
       },
-      { property: "og:url", content: "https://isaacparfum.online/privacy" },
+      { property: "og:url", content: `${STORE.url}/privacy` },
     ],
-    links: [{ rel: "canonical", href: "https://isaacparfum.online/privacy" }],
+    links: [{ rel: "canonical", href: `${STORE.url}/privacy` }],
   }),
   component: PrivacyPage,
 });

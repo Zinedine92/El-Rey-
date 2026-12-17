@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { useMemo } from "react";
 
 type Product = {
@@ -13,7 +14,7 @@ type Product = {
   images?: string[] | null;
 };
 
-const BASE_URL = "https://isaacparfum.online";
+const BASE_URL = STORE.url;
 
 export function buildOfferSeo(p: Product) {
   const name = p.name_ar || p.name_fr || p.name_en || "عرض حصري";
@@ -24,7 +25,7 @@ export function buildOfferSeo(p: Product) {
     "عطر فاخر بسعر استثنائي. الدفع عند الاستلام، توصيل لجميع 69 ولاية.";
   const desc = `🔥 ${baseDesc}`.slice(0, 160);
   const url = `${BASE_URL}/offer/${p.slug}`;
-  const title = `🔥 ${name} — عرض حصري | ISAAC PARADISE DE PARFUM`;
+  const title = `🔥 ${name} — عرض حصري | ${STORE.name}`;
   const image = p.images?.[0];
   return { name, title, desc, url, image };
 }
@@ -45,7 +46,7 @@ export function SeoPreview({ product }: { product: Product }) {
         </div>
         <div className="bg-white p-4 border border-obsidian/10 rounded">
           <div className="text-xs text-obsidian/70 truncate">
-            isaacparfum.online › offer › {product.slug}
+            {STORE.domain} › offer › {product.slug}
           </div>
           <div className="text-[#1a0dab] text-lg leading-snug mt-1 truncate">{seo.title}</div>
           <div className="text-sm text-obsidian/70 mt-1 line-clamp-2" dir="auto">
@@ -80,7 +81,7 @@ export function SeoPreview({ product }: { product: Product }) {
             </div>
           )}
           <div className="p-3">
-            <div className="text-[10px] uppercase text-obsidian/50">isaacparfum.online</div>
+            <div className="text-[10px] uppercase text-obsidian/50">{STORE.domain}</div>
             <div className="font-medium text-sm mt-1 line-clamp-2" dir="auto">
               {seo.title}
             </div>

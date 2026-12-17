@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Truck, ShieldCheck, Sun, BadgeCheck } from "lucide-react";
@@ -10,8 +11,8 @@ import { waLink } from "@/lib/brand";
 
 const CATEGORY = "Lunettes de soleil";
 const PRICE = 2000;
-const URL = "https://isaacparfum.online/lunettes";
-const TITLE = "Lunettes de soleil unisexes 2000 DZD — ISAAC PARADISE DE PARFUM";
+const URL = `${STORE.url}/lunettes`;
+const TITLE = `Lunettes de soleil unisexes 2000 DZD — ${STORE.name}`;
 const DESC =
   "Lunettes de soleil unisexes à 2000 DZD, verres UV400, style dark & gold. Livraison dans les 58 wilayas, paiement à la livraison.";
 
@@ -24,12 +25,12 @@ export const Route = createFileRoute("/lunettes")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { property: "og:url", content: URL },
-      { property: "og:image", content: "https://isaacparfum.online/lunettes/aurum.jpg" },
-      { property: "og:image:alt", content: "Lunettes de soleil unisexes ISAAC PARADISE DE PARFUM" },
+      { property: "og:image", content: `${STORE.url}/lunettes/aurum.jpg` },
+      { property: "og:image:alt", content: `Lunettes de soleil unisexes ${STORE.name}` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
-      { name: "twitter:image", content: "https://isaacparfum.online/lunettes/aurum.jpg" },
+      { name: "twitter:image", content: `${STORE.url}/lunettes/aurum.jpg` },
     ],
     links: [{ rel: "canonical", href: URL }],
   }),

@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import * as React from "react";
 import { Sparkles, ArrowLeft, ArrowRight } from "lucide-react";
@@ -9,21 +10,21 @@ import { productFamilies, FAMILY_LABEL, AUDIENCE_LABEL } from "@/lib/scent";
 export const Route = createFileRoute("/finder")({
   head: () => ({
     meta: [
-      { title: "Trouvez votre parfum — ISAAC PARADISE DE PARFUM" },
+      { title: `Trouvez votre parfum — ${STORE.name}` },
       {
         name: "description",
         content:
-          "Répondez à 4 questions rapides (moins d'une minute) et découvrez les parfums ISAAC PARADISE DE PARFUM qui vous correspondent. Livraison 58 wilayas, paiement à la livraison.",
+          `Répondez à 4 questions rapides (moins d'une minute) et découvrez les parfums ${STORE.name} qui vous correspondent. Livraison 58 wilayas, paiement à la livraison.`,
       },
-      { property: "og:title", content: "Trouvez votre parfum — ISAAC PARADISE DE PARFUM" },
+      { property: "og:title", content: `Trouvez votre parfum — ${STORE.name}` },
       {
         property: "og:description",
         content: "Un assistant simple pour choisir votre parfum parmi notre collection.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://isaacparfum.online/finder" },
+      { property: "og:url", content: `${STORE.url}/finder` },
     ],
-    links: [{ rel: "canonical", href: "https://isaacparfum.online/finder" }],
+    links: [{ rel: "canonical", href: `${STORE.url}/finder` }],
   }),
   component: FinderPage,
 });
