@@ -990,3 +990,12 @@ FOR SELECT
 TO anon, authenticated
 USING (bucket_id = 'product-images');
 
+
+-- Explicit privileges: new Supabase projects do not grant table access automatically. RLS still filters rows.
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT SELECT ON public.products, public.product_variants, public.product_reviews, public.site_settings TO anon;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO service_role;
+GRANT EXECUTE ON FUNCTION public.normalize_dz_phone(text) TO authenticated;
