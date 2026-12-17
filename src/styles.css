@@ -1,0 +1,143 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Design tokens: Obsidian & Gold — luxury perfume boutique */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-obsidian: #0B0B0D;
+  --color-charcoal: #141417;
+  --color-onyx: #1C1C20;
+  --color-gold: #C9AE7C;
+  --color-gold-soft: #E4D3AC;
+  --color-gold-ink: #6E5323;
+  --color-ivory: #F4EFE6;
+  --color-sand: #F5F2EC;
+  --color-dune: #E6DFD4;
+  --color-emerald-deep: #064e3b;
+  --color-emerald: #0d7a5f;
+  --color-emerald-gold: #d8b95e;
+  --color-emerald-cream: #f5f0e0;
+  --font-serif: 'Playfair Display', 'Amiri', serif;
+  --font-sans: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+  --font-arabic: 'Amiri', 'IBM Plex Sans Arabic', serif;
+  --radius: 0;
+}
+
+:root {
+  --background: #0B0B0D;
+  --foreground: #F4EFE6;
+  --card: #141417;
+  --card-foreground: #F4EFE6;
+  --popover: #141417;
+  --popover-foreground: #F4EFE6;
+  --primary: #C9AE7C;
+  --primary-foreground: #0B0B0D;
+  --secondary: #1C1C20;
+  --secondary-foreground: #F4EFE6;
+  --muted: #1C1C20;
+  --muted-foreground: #b3ada2;
+  --accent: #C9AE7C;
+  --accent-foreground: #0B0B0D;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --border: rgba(201,174,124,0.18);
+  --input: rgba(201,174,124,0.28);
+  --ring: #C9AE7C;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { font-family: var(--font-sans); }
+  html[lang="ar"] { font-family: var(--font-arabic); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-serif); }
+  html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4 { font-family: var(--font-arabic); font-weight: 700; }
+  ::selection { background: rgba(201,174,124,0.3); }
+}
+
+@keyframes fadeUp { from { opacity:0; transform: translateY(16px);} to {opacity:1; transform: translateY(0);} }
+.animate-fade-up { animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+
+/* ---- Luxury utilities (visual only) ---- */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes floatSoft { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.animate-marquee { animation: marquee 26s linear infinite; }
+.animate-float-soft { animation: floatSoft 7s ease-in-out infinite; }
+
+@utility text-gradient-gold {
+  background-image: linear-gradient(100deg, #A98E5F 0%, #C9AE7C 38%, #EFE3C6 52%, #C9AE7C 66%, #A98E5F 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 9s linear infinite;
+}
+
+@utility hairline-gold {
+  background-image: linear-gradient(90deg, transparent, rgba(201,174,124,0.55), transparent);
+  height: 1px;
+}
+
+@utility lux-card {
+  background: var(--color-charcoal);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  transition: box-shadow 400ms cubic-bezier(0.16,1,0.3,1), transform 400ms cubic-bezier(0.16,1,0.3,1), border-color 300ms ease;
+  &:hover {
+    box-shadow: 0 26px 60px -28px rgba(0,0,0,0.85);
+    transform: translateY(-6px);
+  }
+}
+
+@utility btn-gold {
+  background-image: linear-gradient(120deg, #B99C68 0%, #C9AE7C 42%, #E7D6AE 56%, #C9AE7C 70%, #B99C68 100%);
+  background-size: 200% auto;
+  color: #0B0B0D;
+  transition: background-position 700ms ease, box-shadow 300ms ease;
+  &:hover { background-position: right center; box-shadow: 0 14px 34px -14px rgba(201,174,124,0.55); }
+}
+
+@utility eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+
+/* Subtle luxury surfaces */
+@utility lux-dark {
+  background-color: var(--color-obsidian);
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(201,174,124,0.10), transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(201,174,124,0.07), transparent 55%);
+}
+
+@utility gold-rule {
+  background-image: linear-gradient(90deg, transparent, rgba(201,174,124,0.45), transparent);
+  height: 1px;
+}

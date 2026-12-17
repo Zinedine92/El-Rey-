@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /api/
+Disallow: /mcp/
+Disallow: /.well-known/
+Disallow: /lovable/
+
+Sitemap: https://isaacparfum.online/sitemap.xml
