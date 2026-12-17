@@ -5,8 +5,15 @@ A sanitized copy of a perfume e-commerce storefront for Algeria (Arabic UI, wila
 ## What is not included
 
 - `.env` and any keys (see `.env.example`)
-- Database migrations and policies (`supabase/`), so you need your own schema
+- Store data: no products, orders or customers
 - Analytics and tag IDs (replaced with placeholders)
+
+## Database
+
+1. Create a new Supabase project.
+2. Open the SQL editor and run `supabase/schema.sql` once.
+3. Register the owner's account immediately: the first account created becomes admin.
+4. Copy `.env.example` to `.env` and fill it in. Never commit `.env`.
 
 ## Run
 
